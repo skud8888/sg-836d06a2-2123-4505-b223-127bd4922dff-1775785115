@@ -25,7 +25,6 @@ export default function IntegrationsPage() {
 
   useEffect(() => {
     checkAccess();
-    loadConfig();
   }, []);
 
   const checkAccess = async () => {
@@ -47,15 +46,6 @@ export default function IntegrationsPage() {
     }
   };
 
-  const loadConfig = () => {
-    // In a real app, this might be loaded from a secure table or server
-    const savedKey = localStorage.getItem("powerpro_api_key");
-    if (savedKey) {
-      setApiKey(savedKey);
-      setIsConfigured(true);
-    }
-  };
-
   const handleSaveConfig = () => {
     if (!apiKey) {
       toast({
@@ -65,18 +55,18 @@ export default function IntegrationsPage() {
       });
       return;
     }
-    
-    // Securely saving to local storage for demo purposes
-    localStorage.setItem("powerpro_api_key", apiKey);
+
+    // Keep the key in memory for this session only. Do not persist it in
+    // localStorage. A production integration should read POWERPRO_API_KEY
+    // on the server.
     setIsConfigured(true);
     toast({
       title: "Configuration Saved",
-      description: "PowerPro integration is now configured."
+      description: "PowerPro integration is configured for this session."
     });
   };
 
   const handleRemoveConfig = () => {
-    localStorage.removeItem("powerpro_api_key");
     setApiKey("");
     setIsConfigured(false);
     setPreviewStudents([]);

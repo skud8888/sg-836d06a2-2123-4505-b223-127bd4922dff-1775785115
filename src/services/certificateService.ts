@@ -1,4 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
+import { escapeHtml, safeCssColor, safeCssFont } from "@/lib/html";
+import { randomToken } from "@/lib/random";
 
 export const certificateService = {
   /**
@@ -6,7 +8,7 @@ export const certificateService = {
    */
   generateCertificateNumber: (): string => {
     const year = new Date().getFullYear();
-    const random = Math.random().toString(36).substring(2, 10).toUpperCase();
+    const random = randomToken(6).toUpperCase();
     return `CERT-${year}-${random}`;
   },
 
@@ -14,7 +16,7 @@ export const certificateService = {
    * Generate verification code
    */
   generateVerificationCode: (): string => {
-    return Math.random().toString(36).substring(2, 15).toUpperCase();
+    return randomToken(8).toUpperCase();
   },
 
   /**
@@ -98,7 +100,18 @@ export const certificateService = {
     duration: number;
     template: any;
   }): string => {
-    const { studentName, courseName, completionDate, certificateNumber, duration, template } = data;
+    const studentName = escapeHtml(data.studentName);
+    const courseName = escapeHtml(data.courseName);
+    const completionDate = escapeHtml(data.completionDate);
+    const certificateNumber = escapeHtml(data.certificateNumber);
+    const duration = escapeHtml(data.duration);
+    const template = data.template;
+    const fontFamily = safeCssFont(template?.font_family, "serif");
+    const primary = safeCssColor(template?.color_scheme?.primary, "#1a365d");
+    const accent = safeCssColor(template?.color_scheme?.accent, "#d4af37");
+    const secondary = safeCssColor(template?.color_scheme?.secondary, "#2c5282");
+    const headerText = escapeHtml(template?.header_text || "Certificate of Completion");
+    const footerText = escapeHtml(template?.footer_text || "Issued by Training Centre");
 
     return `
       <!DOCTYPE html>
@@ -107,14 +120,14 @@ export const certificateService = {
         <style>
           @page { size: landscape; margin: 0; }
           body { 
-            font-family: ${template?.font_family || 'serif'}; 
+            font-family: ${fontFamily}; 
             margin: 0; 
             padding: 40px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
           }
           .certificate {
             background: white;
-            border: 20px solid ${template?.color_scheme?.primary || '#1a365d'};
+            border: 20px solid ${primary};
             padding: 60px;
             text-align: center;
             box-shadow: 0 0 30px rgba(0,0,0,0.3);
@@ -122,7 +135,7 @@ export const certificateService = {
             margin: 0 auto;
           }
           .header {
-            color: ${template?.color_scheme?.primary || '#1a365d'};
+            color: ${primary};
             font-size: 48px;
             font-weight: bold;
             margin-bottom: 20px;
@@ -137,10 +150,10 @@ export const certificateService = {
           }
           .student-name {
             font-size: 56px;
-            color: ${template?.color_scheme?.accent || '#d4af37'};
+            color: ${accent};
             font-weight: bold;
             margin: 30px 0;
-            border-bottom: 3px solid ${template?.color_scheme?.secondary || '#2c5282'};
+            border-bottom: 3px solid ${secondary};
             padding-bottom: 20px;
           }
           .body-text {
@@ -154,13 +167,13 @@ export const certificateService = {
           }
           .course-name {
             font-weight: bold;
-            color: ${template?.color_scheme?.primary || '#1a365d'};
+            color: ${primary};
             font-size: 24px;
           }
           .footer {
             margin-top: 60px;
             padding-top: 30px;
-            border-top: 2px solid ${template?.color_scheme?.secondary || '#2c5282'};
+            border-top: 2px solid ${secondary};
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -184,7 +197,7 @@ export const certificateService = {
             width: 100px;
             height: 100px;
             border-radius: 50%;
-            background: ${template?.color_scheme?.accent || '#d4af37'};
+            background: ${accent};
             display: flex;
             align-items: center;
             justify-content: center;
@@ -200,7 +213,7 @@ export const certificateService = {
           <div class="seal">CERTIFIED</div>
           
           <div class="header">
-            ${template?.header_text || 'Certificate of Completion'}
+            ${headerText}
           </div>
           
           <div class="presented-to">
@@ -232,7 +245,7 @@ export const certificateService = {
             <div class="certificate-number">
               Certificate #${certificateNumber}
               <br/>
-              ${template?.footer_text || 'Issued by Training Centre'}
+              ${footerText}
             </div>
           </div>
         </div>

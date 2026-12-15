@@ -7,9 +7,10 @@ import { Loader2, CheckCircle, XCircle } from "lucide-react";
 import Link from "next/link";
 
 export default function SetupAdminPage() {
-  const [email, setEmail] = useState("admin@test.com");
-  const [password, setPassword] = useState("Admin123!");
-  const [fullName, setFullName] = useState("Admin User");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [setupToken, setSetupToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ success: boolean; message: string } | null>(null);
 
@@ -23,6 +24,7 @@ export default function SetupAdminPage() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "x-setup-token": setupToken,
         },
         body: JSON.stringify({
           email,
@@ -60,11 +62,23 @@ export default function SetupAdminPage() {
         <CardHeader>
           <CardTitle className="text-2xl">Admin Setup</CardTitle>
           <CardDescription>
-            Create or reset the admin user account
+            Create the first admin user. This endpoint stays closed unless SETUP_ADMIN_TOKEN is set, and it refuses to run once an administrator exists.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSetup} className="space-y-4">
+            <div>
+              <label className="text-sm font-medium mb-1 block">Setup token</label>
+              <Input
+                type="password"
+                value={setupToken}
+                onChange={(e) => setSetupToken(e.target.value)}
+                required
+                disabled={loading}
+                autoComplete="off"
+              />
+            </div>
+
             <div>
               <label className="text-sm font-medium mb-1 block">Email</label>
               <Input

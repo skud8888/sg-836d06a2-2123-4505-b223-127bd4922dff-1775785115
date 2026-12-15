@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { Navigation } from "@/components/Navigation";
 import { SEO } from "@/components/SEO";
 import { supabase } from "@/integrations/supabase/client";
+import { randomToken } from "@/lib/random";
 import { emailService } from "@/services/emailService";
 import { StripeCheckout } from "@/components/StripeCheckout";
 import { Button } from "@/components/ui/button";
@@ -75,7 +76,7 @@ export default function BookingPage() {
     setSubmitting(true);
 
     try {
-      const accessToken = Math.random().toString(36).substring(2, 15);
+      const accessToken = randomToken(24);
 
       const { data: booking, error } = await supabase
         .from("bookings")

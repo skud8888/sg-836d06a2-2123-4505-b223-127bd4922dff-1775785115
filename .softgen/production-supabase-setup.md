@@ -108,8 +108,8 @@ Your `.env.local` already has the correct keys, so just deploy!
 1. **Go to:** Settings → API
 2. **Copy these values:**
    - **Project URL:** `https://your-new-ref.supabase.co`
-   - **Anon/Public Key:** `eyJhbGc...`
-   - **Service Role Key:** `eyJhbGc...` (keep secret!)
+   - **Anon/Public Key:** `<SET_IN_ENV>`
+   - **Service Role Key:** `<SET_IN_ENV>` (keep secret!)
 
 ### Step 3: Update Environment Variables
 
@@ -117,8 +117,8 @@ Update your `.env.local`:
 ```bash
 # Replace with YOUR new project values
 NEXT_PUBLIC_SUPABASE_URL=https://your-new-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<SET_IN_ENV>
+SUPABASE_SERVICE_ROLE_KEY=<SET_IN_ENV>
 ```
 
 ### Step 4: Run Database Migrations

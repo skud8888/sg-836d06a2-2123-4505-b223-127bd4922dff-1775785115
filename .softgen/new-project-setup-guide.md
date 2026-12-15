@@ -53,12 +53,12 @@ Setting up authentication...
    
    📌 **Anon/Public Key (anon key):**
    ```
-   eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6...
+   <SET_IN_ENV>
    ```
    
    📌 **Service Role Key (service_role):**
    ```
-   eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6...
+   <SET_IN_ENV>
    ```
 
 3. **Save these somewhere safe!** You'll paste them in the next step.
@@ -73,8 +73,8 @@ Setting up authentication...
 
 ```
 URL: https://xxxxxxxxxx.supabase.co
-ANON: eyJhbGc...
-SERVICE: eyJhbGc...
+ANON: <SET_IN_ENV>
+SERVICE: <SET_IN_ENV>
 ```
 
 **I'll then:**

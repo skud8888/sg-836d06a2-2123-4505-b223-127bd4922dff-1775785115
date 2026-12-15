@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { randomToken } from "@/lib/random";
 import { gamificationService } from "@/services/gamificationService";
 import { recommendationService } from "@/services/recommendationService";
 import {
@@ -371,8 +372,8 @@ export default function StudentPortalPage() {
       if (existing) return; // Already has certificate
 
       // Generate certificate
-      const certificateNumber = `CERT-${new Date().getFullYear()}-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
-      const verificationCode = Math.random().toString(36).substring(2, 15).toUpperCase();
+      const certificateNumber = `CERT-${new Date().getFullYear()}-${randomToken(6).toUpperCase()}`;
+      const verificationCode = randomToken(8).toUpperCase();
 
       const { error } = await supabase
         .from("certificates")

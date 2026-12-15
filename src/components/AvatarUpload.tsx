@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Upload, X, User } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { randomToken } from "@/lib/random";
 import { cn } from "@/lib/utils";
 
 interface AvatarUploadProps {
@@ -93,8 +94,8 @@ export function AvatarUpload({
       }
 
       // Upload new avatar
-      const fileExt = file.name.split(".").pop();
-      const fileName = `${Math.random()}.${fileExt}`;
+      const fileExt = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+      const fileName = `${randomToken(16)}.${fileExt}`;
       const filePath = `${userId}/${fileName}`;
 
       const { error: uploadError } = await supabase.storage

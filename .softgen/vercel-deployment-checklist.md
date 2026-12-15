@@ -131,8 +131,8 @@ AND rowsecurity = false;
 #### **Current .env.local (Development):**
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://veayhprmlrhaldfoqkmm.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGc...
-SUPABASE_DB_PASSWORD=LoYRG4lg_7dhgDj5DPGfo_qPcjjNs9D4
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<SET_IN_ENV>
+SUPABASE_DB_PASSWORD=<SET_IN_ENV>
 OPENAI_API_KEY=your_openai_key
 NEXT_PUBLIC_SITE_URL=https://gtstrain.eastshoresit.com.au
 

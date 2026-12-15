@@ -35,7 +35,7 @@ echo $SUPABASE_SERVICE_ROLE_KEY
 https://xxxxx.supabase.co
 
 # Should show long key (NOT anon key)
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3M... (very long)
+<SET_IN_ENV> (very long)
 ```
 
 **If Either Is Empty:**
@@ -45,8 +45,8 @@ cat .env.local
 
 # Should contain:
 NEXT_PUBLIC_SUPABASE_URL=https://xxxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR...
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3M...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<SET_IN_ENV>
+SUPABASE_SERVICE_ROLE_KEY=<SET_IN_ENV>
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
 ```
 
@@ -140,7 +140,7 @@ This confirms the API is crashing and returning error page.
 nano .env.local
 
 # Add or update this line:
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3M...
+SUPABASE_SERVICE_ROLE_KEY=<SET_IN_ENV>
 
 # Save (Ctrl+O, Enter, Ctrl+X)
 ```
@@ -170,10 +170,10 @@ Should work now ✅
 **1. Verify You're Using Service Role Key:**
 ```bash
 # In .env.local, check key starts with:
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3M...
+SUPABASE_SERVICE_ROLE_KEY=<SET_IN_ENV>
 
 # NOT:
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xl...
+SUPABASE_SERVICE_ROLE_KEY=<SET_IN_ENV>
                                                                     ^^^^
                                                     (anon keys have "role" here)
 ```
@@ -181,8 +181,8 @@ SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xl...
 **2. Double-Check in Supabase Dashboard:**
 ```
 Settings → API
-- anon / public: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xl... (WRONG)
-- service_role: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3M... (CORRECT ✅)
+- anon / public: <SET_IN_ENV> (WRONG)
+- service_role: <SET_IN_ENV> (CORRECT ✅)
 ```
 
 **3. Replace in .env.local:**
@@ -343,7 +343,7 @@ Share error message
 # 2. Test API
 curl -X POST http://localhost:3000/api/admin/create-user \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_SESSION_TOKEN" \
+  -H "Authorization: Bearer <SET_IN_ENV>" \
   -d '{
     "email": "test@example.com",
     "password": "TestPass123!",

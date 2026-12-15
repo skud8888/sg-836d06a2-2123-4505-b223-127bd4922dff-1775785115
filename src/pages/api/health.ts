@@ -67,10 +67,10 @@ export default async function handler(
         if (!error) {
           checks.supabase_connection = true;
         } else {
-          errors.push(`Supabase connection failed: ${error.message}`);
+          errors.push("Supabase connection failed");
         }
       } catch (err: any) {
-        errors.push(`Supabase test failed: ${err.message}`);
+        errors.push("Supabase connection failed");
       }
     }
 
@@ -88,10 +88,10 @@ export default async function handler(
         if (!error && user) {
           checks.auth_working = true;
         } else {
-          errors.push(`Auth check failed: ${error?.message || "No user"}`);
+          errors.push("Auth check failed");
         }
       } catch (err: any) {
-        errors.push(`Auth test failed: ${err.message}`);
+        errors.push("Auth check failed");
       }
     }
 
@@ -104,12 +104,12 @@ export default async function handler(
       errors
     });
 
-  } catch (error: any) {
+  } catch {
     return res.status(500).json({
       status: "error",
       timestamp: new Date().toISOString(),
       checks,
-      errors: [...errors, error.message]
+      errors: [...errors, "Health check failed"]
     });
   }
 }

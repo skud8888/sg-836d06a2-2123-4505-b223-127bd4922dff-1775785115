@@ -7,6 +7,18 @@ import { Download, X, ZoomIn, ZoomOut, RotateCw, ChevronLeft, ChevronRight, Prin
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 
+function safeDocumentUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:" || parsed.protocol === "blob:") {
+      return parsed.toString();
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
 interface DocumentPreviewerProps {
   open: boolean;
   onClose: () => void;
@@ -26,11 +38,12 @@ export function DocumentPreviewer({
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages] = useState(1);
   const [rotation, setRotation] = useState(0);
-  const fileUrl = documentUrl;
+  const fileUrl = safeDocumentUrl(documentUrl);
 
   const handleDownload = () => {
+    if (!fileUrl) return;
     const link = document.createElement("a");
-    link.href = documentUrl;
+    link.href = fileUrl;
     link.download = documentName;
     document.body.appendChild(link);
     link.click();
@@ -38,7 +51,8 @@ export function DocumentPreviewer({
   };
 
   const handlePrint = () => {
-    const printWindow = window.open(documentUrl, "_blank");
+    if (!fileUrl) return;
+    const printWindow = window.open(fileUrl, "_blank", "noopener,noreferrer");
     printWindow?.print();
   };
 
@@ -124,9 +138,15 @@ export function DocumentPreviewer({
         {/* Document Viewer */}
         <div className="overflow-auto p-6 bg-muted/10" style={{ maxHeight: "calc(90vh - 180px)" }}>
           <div className="flex items-center justify-center">
-            {isPDF && (
+            {!fileUrl && (
+              <div className="text-center py-12">
+                <p className="text-muted-foreground">This document URL cannot be previewed.</p>
+              </div>
+            )}
+
+            {fileUrl && isPDF && (
               <iframe
-                src={`${documentUrl}#page=${currentPage}`}
+                src={`${fileUrl}#page=${currentPage}`}
                 className="border rounded-lg shadow-lg bg-white"
                 style={{
                   width: `${zoom}%`,
@@ -137,7 +157,7 @@ export function DocumentPreviewer({
               />
             )}
 
-            {documentType === "image" && (
+            {fileUrl && documentType === "image" && (
               <div className="relative">
                 <Image
                   src={fileUrl}

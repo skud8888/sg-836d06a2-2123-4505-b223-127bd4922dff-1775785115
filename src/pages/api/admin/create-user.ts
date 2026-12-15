@@ -46,11 +46,7 @@ export default async function handler(
   }
 
   try {
-    console.log("Create user request received");
-
-    // Get request body
     const body = req.body;
-    console.log("Parsed body:", body);
 
     // Verify authentication
     const authHeader = req.headers.authorization;
@@ -168,9 +164,8 @@ export default async function handler(
   } catch (error: any) {
     console.error("Server error:", error);
     console.error("Error stack:", error.stack);
-    return res.status(500).json({ 
-      error: error.message || "Internal server error",
-      details: error.toString()
+    return res.status(500).json({
+      error: "Internal server error",
     });
   }
 }

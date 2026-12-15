@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { randomToken } from "@/lib/random";
 
 /**
  * Service to interact with the PowerPro API for data import/export.
@@ -109,7 +110,7 @@ export class PowerProService {
           },
           body: JSON.stringify({
             email: student.email,
-            password: "ImportedUser123!", // Temp password, user should be forced to reset
+            password: randomToken(18),
             fullName: `${student.firstName} ${student.lastName}`,
             role: "student"
           })
