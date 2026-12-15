@@ -148,8 +148,8 @@ git push origin main
 ```bash
 # Supabase Configuration
 NEXT_PUBLIC_SUPABASE_URL=https://veayhprmlrhaldfoqkmm.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<SET_IN_ENV>
+SUPABASE_SERVICE_ROLE_KEY=<SET_IN_ENV>
 
 # Site Configuration
 NEXT_PUBLIC_SITE_URL=https://your-domain.com

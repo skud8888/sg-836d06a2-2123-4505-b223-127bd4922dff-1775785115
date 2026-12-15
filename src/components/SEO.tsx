@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { jsonLdScript } from "@/lib/html";
 
 export interface SEOProps {
   title?: string;
@@ -95,7 +96,7 @@ export function SEO({
       {/* Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(structuredData) }}
       />
     </Head>
   );

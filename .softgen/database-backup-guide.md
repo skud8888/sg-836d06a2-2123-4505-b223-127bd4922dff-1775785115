@@ -119,7 +119,7 @@ jobs:
 
 ```bash
 curl -X POST \
-  -H "Authorization: Bearer YOUR_SERVICE_ROLE_KEY" \
+  -H "Authorization: Bearer <SET_IN_ENV>" \
   https://YOUR_PROJECT_REF.supabase.co/functions/v1/backup-database
 ```
 
@@ -209,7 +209,7 @@ WHERE backup_timestamp < NOW() - INTERVAL '30 days';
    Storage → backups → Download file
    
    # Or via API
-   curl -H "Authorization: Bearer SERVICE_KEY" \
+   curl -H "Authorization: Bearer <SET_IN_ENV>" \
      https://PROJECT.supabase.co/storage/v1/object/backups/backup_file.json
    ```
 

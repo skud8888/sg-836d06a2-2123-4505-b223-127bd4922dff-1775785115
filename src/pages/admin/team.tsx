@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
+import { randomToken } from "@/lib/random";
 import { emailService } from "@/services/emailService";
 import { 
   Loader2, 
@@ -182,7 +183,7 @@ export default function TeamManagementPage() {
       }
 
       // Generate unique token
-      const token = Math.random().toString(36).substring(2) + Date.now().toString(36);
+      const token = randomToken(32);
 
       // Set expiration (7 days from now)
       const expiresAt = new Date();

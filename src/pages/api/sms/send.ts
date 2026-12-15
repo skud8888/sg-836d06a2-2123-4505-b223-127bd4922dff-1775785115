@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import twilio from "twilio";
+import { isAuthFailure, requireUser } from "@/lib/apiAuth";
 
 /**
  * SMS Send API - Twilio Integration
@@ -28,6 +29,11 @@ export default async function handler(
   // Only allow POST
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const auth = await requireUser(req);
+  if (isAuthFailure(auth)) {
+    return res.status(auth.status).json({ error: auth.error });
   }
 
   try {
@@ -81,7 +87,7 @@ export default async function handler(
     }
 
     return res.status(500).json({
-      error: error.message || "Failed to send SMS"
+      error: "Failed to send SMS"
     });
   }
 }

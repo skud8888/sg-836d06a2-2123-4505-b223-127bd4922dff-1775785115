@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/integrations/supabase/client";
+import { randomToken } from "@/lib/random";
 import { useToast } from "@/hooks/use-toast";
 import {
   Loader2,
@@ -119,7 +120,7 @@ export default function EnrollmentPage() {
       if (!studentId) {
         const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
           email: enrollmentForm.email,
-          password: Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2),
+          password: randomToken(18),
           options: {
             data: {
               full_name: enrollmentForm.full_name,

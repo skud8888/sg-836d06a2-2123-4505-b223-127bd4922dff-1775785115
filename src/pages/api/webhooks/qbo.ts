@@ -1,11 +1,12 @@
+import { createHmac, timingSafeEqual } from "crypto";
 import type { NextApiRequest, NextApiResponse } from "next";
-import { supabase } from "@/integrations/supabase/client";
+import { buffer } from "micro";
 
 type QBOWebhookPayload = {
-  eventNotifications: Array<{
+  eventNotifications?: Array<{
     realmId: string;
-    dataChangeEvent: {
-      entities: Array<{
+    dataChangeEvent?: {
+      entities?: Array<{
         name: string;
         id: string;
         operation: string;
@@ -15,23 +16,46 @@ type QBOWebhookPayload = {
   }>;
 };
 
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
+
+function verifySignature(payload: Buffer, signature: string, verifier: string): boolean {
+  const digest = createHmac("sha256", verifier).update(payload).digest("base64");
+  const expected = Buffer.from(digest);
+  const received = Buffer.from(signature);
+  if (expected.length !== received.length) {
+    return false;
+  }
+  return timingSafeEqual(expected, received);
+}
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  const verifier = process.env.QBO_WEBHOOK_VERIFIER_TOKEN;
+  const signatureHeader = req.headers["intuit-signature"];
+  const signature = Array.isArray(signatureHeader) ? signatureHeader[0] : signatureHeader;
+  if (!verifier || !signature) {
+    return res.status(401).json({ error: "Invalid signature" });
+  }
+
   try {
-    const payload = req.body as QBOWebhookPayload;
-    
-    // Verify webhook signature (implement based on QBO docs)
-    const signature = req.headers["intuit-signature"] as string;
-    if (!signature) {
-      return res.status(401).json({ error: "Missing signature" });
+    const rawBody = await buffer(req);
+    if (!verifySignature(rawBody, signature, verifier)) {
+      return res.status(401).json({ error: "Invalid signature" });
     }
 
-    // Process webhook events
-    for (const notification of payload.eventNotifications) {
-      for (const entity of notification.dataChangeEvent.entities) {
+    const payload = JSON.parse(rawBody.toString("utf8")) as QBOWebhookPayload;
+    const notifications = payload.eventNotifications ?? [];
+
+    for (const notification of notifications) {
+      const entities = notification.dataChangeEvent?.entities ?? [];
+      for (const entity of entities) {
         if (entity.name === "Invoice") {
           await handleInvoiceUpdate(entity.id, entity.operation);
         } else if (entity.name === "Payment") {
@@ -41,26 +65,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     res.status(200).json({ success: true });
-  } catch (error) {
-    console.error("QBO webhook error:", error);
+  } catch {
+    console.error("QBO webhook error");
     res.status(500).json({ error: "Internal server error" });
   }
 }
 
 async function handleInvoiceUpdate(qboInvoiceId: string, operation: string) {
-  // Sync invoice status with bookings table
   if (operation === "Update" || operation === "Create") {
-    // Fetch invoice details from QBO API
-    // Update corresponding booking record
     console.log("Processing invoice update:", qboInvoiceId);
   }
 }
 
 async function handlePaymentUpdate(qboPaymentId: string, operation: string) {
-  // Sync payment with bookings and payments tables
   if (operation === "Update" || operation === "Create") {
-    // Fetch payment details from QBO API
-    // Update corresponding booking payment status
     console.log("Processing payment update:", qboPaymentId);
   }
 }

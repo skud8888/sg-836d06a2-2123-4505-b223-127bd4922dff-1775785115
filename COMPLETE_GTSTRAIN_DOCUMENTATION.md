@@ -1964,7 +1964,7 @@ SELECT cron.schedule(
   $$
   SELECT net.http_post(
     url:='https://yiqgncisrdbwogdkcnnn.supabase.co/functions/v1/backup-database',
-    headers:='{"Authorization": "Bearer SERVICE_ROLE_KEY"}'::jsonb
+    headers:='{"Authorization": "Bearer <SET_IN_ENV>"}'::jsonb
   );
   $$
 );
@@ -2030,7 +2030,7 @@ supabase db dump -f backup-$(date +%Y%m%d).sql
 ```bash
 curl -X POST \
   https://yiqgncisrdbwogdkcnnn.supabase.co/functions/v1/backup-database \
-  -H "Authorization: Bearer YOUR_SERVICE_ROLE_KEY"
+  -H "Authorization: Bearer <SET_IN_ENV>"
 ```
 
 ---

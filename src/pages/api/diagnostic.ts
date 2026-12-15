@@ -72,11 +72,11 @@ export default async function handler(
           checks.can_connect_to_supabase = true;
           checks.can_query_profiles = true;
         } else {
-          errors.push(`Supabase query error: ${error.message}`);
+          errors.push("Supabase query failed");
           suggestions.push("Check if your Supabase project is active and database is accessible");
         }
       } catch (err: any) {
-        errors.push(`Supabase connection error: ${err.message}`);
+        errors.push("Supabase connection failed");
         suggestions.push("Verify your Supabase credentials are correct");
       }
     }
@@ -95,10 +95,10 @@ export default async function handler(
         if (!error && user) {
           checks.auth_working = true;
         } else {
-          errors.push(`Auth test failed: ${error?.message || "No user"}`);
+          errors.push("Auth test failed");
         }
       } catch (err: any) {
-        errors.push(`Auth error: ${err.message}`);
+        errors.push("Auth test failed");
       }
     }
 
@@ -112,12 +112,12 @@ export default async function handler(
       suggestions
     });
 
-  } catch (error: any) {
+  } catch {
     return res.status(500).json({
       status: "error",
       timestamp: new Date().toISOString(),
       checks,
-      errors: [...errors, error.message],
+      errors: [...errors, "Diagnostic check failed"],
       suggestions: [...suggestions, "Check server logs for detailed error information"]
     });
   }
